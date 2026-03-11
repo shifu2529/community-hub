@@ -1,0 +1,16 @@
+// Connect to Ethereum and interact with smart contracts
+const Web3 = require('web3');
+
+// Initialize web3 with a provider
+const web3 = new Web3('https://mainnet.infura.io/v3/YOUR_INFURA_KEY');
+
+// Get account balance
+async function getBalance(address) {
+  const balance = await web3.eth.getBalance(address);
+  const balanceInEth = web3.utils.fromWei(balance, 'ether');
+  console.log(`Balance: ${balanceInEth} ETH`);
+  return balanceInEth;
+}
+
+// Example usage
+getBalance('0x742d35Cc6634C0532925a3b844Bc9e7595f37D3e');
